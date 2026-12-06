@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# External hospital datasets
+/data/raw/*
+!/data/raw/.gitkeep
