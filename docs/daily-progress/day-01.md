@@ -12,3 +12,16 @@
 
 Status: Completed
 
+
+## Step 5.11 - Technical Concepts
+
+- Documented Python virtual environments.
+- Documented Pandas and exploratory data analysis.
+- Documented data validation and ETL.
+- Documented Python automation.
+- Documented data governance and reproducibility.
+- Created 15 project-based technical interview questions.
+- Explained future DevOps integration.
+
+Status: Completed
+
