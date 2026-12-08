@@ -1,0 +1,53 @@
+{
+    "project": "AarogyaMesh AI",
+    "target_district": "Chhatrapati Sambhajinagar",
+    "original_district_labels": [
+        "Aurangabad"
+    ],
+    "national": {
+        "records": 30273,
+        "columns": 48,
+        "null_cells": 34563,
+        "zero_placeholder_candidates": 1121188,
+        "exact_duplicates": 0,
+        "duplicate_serial_numbers": 0,
+        "potential_duplicate_hospitals": 571,
+        "valid_coordinate_pairs": 10843,
+        "missing_or_invalid_coordinates": 19430,
+        "positive_numeric_bed_values": 55,
+        "zero_bed_values": 30209,
+        "missing_or_non_numeric_beds": 9
+    },
+    "maharashtra": {
+        "records": 4807,
+        "columns": 48,
+        "null_cells": 2637,
+        "zero_placeholder_candidates": 179931,
+        "exact_duplicates": 0,
+        "duplicate_serial_numbers": 0,
+        "potential_duplicate_hospitals": 79,
+        "valid_coordinate_pairs": 2990,
+        "missing_or_invalid_coordinates": 1817,
+        "positive_numeric_bed_values": 32,
+        "zero_bed_values": 4775,
+        "missing_or_non_numeric_beds": 0
+    },
+    "district": {
+        "records": 118,
+        "columns": 48,
+        "null_cells": 39,
+        "zero_placeholder_candidates": 4469,
+        "exact_duplicates": 0,
+        "duplicate_serial_numbers": 0,
+        "potential_duplicate_hospitals": 0,
+        "valid_coordinate_pairs": 81,
+        "missing_or_invalid_coordinates": 37,
+        "positive_numeric_bed_values": 0,
+        "zero_bed_values": 118,
+        "missing_or_non_numeric_beds": 0
+    },
+    "prototype_candidate_records": 81,
+    "candidate_verification_status": "unverified",
+    "resource_availability": "synthetic_only",
+    "dataset_license_status": "unverified"
+}
