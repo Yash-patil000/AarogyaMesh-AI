@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     )
 
     gemini_api_key: str = Field(default="")
-    gemini_model: str = Field(default="gemini-2.5-flash")
+    gemini_model: str = Field(default="gemini-3.5-flash-lite")
     gemini_timeout_seconds: float = Field(default=12.0, gt=0.5, le=60.0)
     agent_max_steps: int = Field(default=6, ge=2, le=20)
 

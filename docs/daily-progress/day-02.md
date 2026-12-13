@@ -22,3 +22,9 @@
 - Implemented versioned `/api/v1` REST API (`health`, `ready`, `facilities`, `dashboard/summary`, `requests`, `simulation`, `logs`), repository & service layers, Haversine straight-line distance calculation, deterministic matching interface, simulation engine, and isolated PostgreSQL schema tests.
 - Verified `20 passed` automated tests (`0` warnings) and live Uvicorn HTTP checks on `127.0.0.1:8000`.
 - **Status:** Completed
+
+## Step 5 — Gemini and LangGraph Agentic AI Integration
+- Implemented bounded 10-node LangGraph `StateGraph` (`backend/app/services/agent/`) with 7 read-only tools, Gemini `gemini-3.5-flash-lite` structured outputs & locality tool calling, prompt-injection detection, stale-recommendation prevention, and explicit `deterministic_fallback`.
+- Applied schema migration `v1.1.0` supporting `gemini_langgraph` reasoning mode.
+- Verified `26 passed` automated tests (`0` warnings) and live end-to-end Gemini + autonomous reassessment + baseline reset on `127.0.0.1:8000`.
+- **Status:** Completed

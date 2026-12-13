@@ -96,7 +96,7 @@ erDiagram
         integer req_oxygen_units "NOT NULL, CHECK >= 0"
         uuid recommended_facility_id FK "NULLABLE, ON DELETE SET NULL"
         jsonb alternative_facilities "NOT NULL, DEFAULT '[]'"
-        varchar reasoning_mode "NOT NULL, CHECK IN ('gemini','deterministic_fallback')"
+        varchar reasoning_mode "NOT NULL, CHECK IN ('gemini_langgraph','gemini','deterministic_fallback')"
         varchar fallback_reason "NULLABLE"
         text explanation "NOT NULL"
         varchar status "NOT NULL, CHECK IN ('active','reassessed','unfulfilled')"
@@ -112,7 +112,7 @@ erDiagram
         uuid previous_facility_id FK "NULLABLE, ON DELETE SET NULL"
         uuid new_facility_id FK "NULLABLE, ON DELETE SET NULL"
         text trigger_reason "NOT NULL"
-        varchar reasoning_mode "NOT NULL, CHECK IN ('gemini','deterministic_fallback')"
+        varchar reasoning_mode "NOT NULL, CHECK IN ('gemini_langgraph','gemini','deterministic_fallback')"
         text explanation "NOT NULL"
         timestamptz created_at "NOT NULL, DEFAULT now()"
     }
@@ -126,7 +126,7 @@ erDiagram
         varchar tool_name "NULLABLE"
         jsonb step_input "NOT NULL, DEFAULT '{}'"
         jsonb step_output "NOT NULL, DEFAULT '{}'"
-        varchar reasoning_mode "NOT NULL, CHECK IN ('gemini','deterministic_fallback')"
+        varchar reasoning_mode "NOT NULL, CHECK IN ('gemini_langgraph','gemini','deterministic_fallback')"
         integer duration_ms "NOT NULL, CHECK >= 0"
         timestamptz created_at "NOT NULL, DEFAULT now()"
     }

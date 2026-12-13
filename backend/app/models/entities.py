@@ -181,7 +181,7 @@ class ResourceRequest(Base):
             name="req_at_least_one_resource",
         ),
         CheckConstraint(
-            "reasoning_mode IN ('gemini', 'deterministic_fallback')",
+            "reasoning_mode IN ('gemini_langgraph', 'gemini', 'deterministic_fallback')",
             name="request_reasoning_mode_enum",
         ),
         CheckConstraint(
@@ -246,7 +246,7 @@ class ReassessmentHistory(Base):
     __tablename__ = "reassessment_history"
     __table_args__ = (
         CheckConstraint(
-            "reasoning_mode IN ('gemini', 'deterministic_fallback')",
+            "reasoning_mode IN ('gemini_langgraph', 'gemini', 'deterministic_fallback')",
             name="reassessment_reasoning_mode_enum",
         ),
         Index("ix_reassessment_request_created", "request_id", "created_at"),
@@ -298,7 +298,7 @@ class AgentExecutionLog(Base):
             name="trigger_type_enum",
         ),
         CheckConstraint(
-            "reasoning_mode IN ('gemini', 'deterministic_fallback')",
+            "reasoning_mode IN ('gemini_langgraph', 'gemini', 'deterministic_fallback')",
             name="agent_log_reasoning_mode_enum",
         ),
         Index(

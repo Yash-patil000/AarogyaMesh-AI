@@ -62,7 +62,7 @@ def test_schema_initialization_creates_expected_tables(db_engine) -> None:
         "activity_logs",
     }
     assert expected_tables.issubset(set(result["tables"]))
-    assert result["schema_version"] == "v1.0.0"
+    assert result["schema_version"] == "v1.1.0"
 
 
 def test_idempotent_seeding_and_aggregate_totals(db_engine) -> None:

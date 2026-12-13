@@ -8,7 +8,12 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.api.deps import get_app_session_factory, get_facility_repository
+from app.api.deps import (
+    get_app_session_factory,
+    get_app_settings,
+    get_facility_repository,
+)
+from app.core.config import Settings
 from app.core.database import session_scope
 from app.core.exceptions import NotFoundError
 from app.repositories.facility_repository import FacilityRepository
@@ -127,12 +132,19 @@ def get_facility(
 def get_dashboard_summary(
     session_factory: Annotated[sessionmaker[Session], Depends(get_app_session_factory)],
     facility_repo: Annotated[FacilityRepository, Depends(get_facility_repository)],
+    settings: Annotated[Settings, Depends(get_app_settings)],
 ) -> DashboardSummaryResponse:
     """Return aggregate synthetic counts and request status counters."""
     with session_scope(session_factory) as session:
         agg = facility_repo.get_dashboard_aggregates(session)
 
     req_counts = agg["request_counts"]
+    gemini_ready = bool(settings.gemini_api_key and settings.gemini_api_key.strip())
+    stage_msg = (
+        f"Step 5 LangGraph + Google Gemini ({settings.gemini_model}) with deterministic fallback"
+        if gemini_ready
+        else "Step 5 LangGraph Agent (GEMINI_API_KEY not set — deterministic fallback active)"
+    )
     return DashboardSummaryResponse(
         target_district="Chhatrapati Sambhajinagar",
         facility_count=agg["facility_count"],
@@ -141,5 +153,5 @@ def get_dashboard_summary(
         active_requests_count=req_counts["active"],
         reassessed_requests_count=req_counts["reassessed"],
         unfulfilled_requests_count=req_counts["unfulfilled"],
-        matching_engine_stage="Step 4 deterministic structured matching (Gemini + LangGraph in Step 5)",
+        matching_engine_stage=stage_msg,
     )

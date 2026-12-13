@@ -19,7 +19,7 @@
 | `GET` | `/api/v1/facilities` | List/filter fictional facilities (`search`, `locality`, `operational_status`, `min_icu`, `min_general`, `min_oxygen`, `origin_locality`, `max_radius_km`, `limit`, `offset`) |
 | `GET` | `/api/v1/facilities/{id}` | Retrieve separated directory + synthetic resource details for one facility |
 | `GET` | `/api/v1/dashboard/summary` | Aggregate ICU/general/oxygen totals, status counts, and request counters |
-| `POST` | `/api/v1/requests` | Submit simulated request (`201 Created`); runs deterministic eligibility + ranking in Step 4 |
+| `POST` | `/api/v1/requests` | Submit natural-language and/or structured simulated request (`201 Created`); executes bounded LangGraph + Gemini (`gemini_langgraph`) or explicit `deterministic_fallback` |
 | `GET` | `/api/v1/requests` | Paginated simulated requests list (optional `status` filter) |
 | `GET` | `/api/v1/requests/{id}` | Single request with `reassessments` history and `execution_logs` |
 | `PATCH` | `/api/v1/simulation/facilities/{id}` | Update synthetic availability, recalculate status, commit, then reassess impacted requests |

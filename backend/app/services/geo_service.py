@@ -60,3 +60,19 @@ def resolve_origin_coordinates(
             return coords
 
     return DEFAULT_ORIGIN_COORDS
+
+
+def is_known_locality(origin_locality: str) -> bool:
+    """Return True if origin_locality matches a supported Chhatrapati Sambhajinagar locality."""
+    normalized = origin_locality.strip().casefold()
+    if normalized in LOCALITY_COORDINATES:
+        return True
+    return any(
+        known in normalized or normalized in known
+        for known in LOCALITY_COORDINATES
+    )
+
+
+def list_supported_localities() -> list[str]:
+    """Return sorted list of supported Chhatrapati Sambhajinagar locality names."""
+    return sorted(LOCALITY_COORDINATES.keys())

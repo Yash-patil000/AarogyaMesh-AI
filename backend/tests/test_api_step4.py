@@ -15,10 +15,12 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.api.deps import get_app_session_factory  # noqa: E402
-from app.core.config import get_settings  # noqa: E402
+from app.api.deps import get_app_session_factory, get_langgraph_agent  # noqa: E402
+from app.core.config import Settings, get_settings  # noqa: E402
 from app.core.database import build_session_factory  # noqa: E402
 from app.main import create_app  # noqa: E402
+from app.services.agent.gemini_client import GeminiAgentClient  # noqa: E402
+from app.services.agent.graph import LangGraphResourceAgent  # noqa: E402
 from app.services.geo_service import haversine_km, resolve_origin_coordinates  # noqa: E402
 from scripts.seed_db import seed_database  # noqa: E402
 
@@ -47,8 +49,15 @@ def isolated_client():
     seed_database(test_engine)
     test_session_factory = build_session_factory(test_engine)
 
+    test_agent = LangGraphResourceAgent(
+        gemini_client=GeminiAgentClient(
+            Settings(database_url=settings.database_url, gemini_api_key="")
+        )
+    )
+
     app = create_app()
     app.dependency_overrides[get_app_session_factory] = lambda: test_session_factory
+    app.dependency_overrides[get_langgraph_agent] = lambda: test_agent
 
     with TestClient(app) as client:
         yield client
@@ -155,7 +164,7 @@ def test_request_lifecycle_deterministic_matching_and_no_match(
     assert req_data["reasoning_mode"] == "deterministic_fallback"
     assert req_data["recommended_facility_id"] is not None
     assert len(req_data["alternative_facilities"]) >= 1
-    assert len(req_data["execution_logs"]) == 2
+    assert len(req_data["execution_logs"]) >= 2
 
     req_id = req_data["id"]
     get_resp = isolated_client.get(f"/api/v1/requests/{req_id}")

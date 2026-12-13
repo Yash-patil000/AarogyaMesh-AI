@@ -19,21 +19,26 @@ class ResourceRequestCreate(BaseModel):
         min_length=3,
         max_length=500,
         description=(
-            "Natural-language description stored for audit and Step 5 AI integration; "
-            "Step 4 performs deterministic matching using structured resource fields."
+            "Natural-language request interpreted by the LangGraph + Gemini agent "
+            "(or deterministic parser in fallback mode). Structured fields override "
+            "extracted values when explicitly provided."
         ),
     )
-    origin_locality: str = Field(default="CIDCO N-1", min_length=2, max_length=120)
+    origin_locality: str | None = Field(default=None, min_length=2, max_length=120)
     origin_lat: float | None = Field(default=None, ge=19.70, le=20.05)
     origin_lng: float | None = Field(default=None, ge=75.10, le=75.55)
-    req_icu_beds: int = Field(default=0, ge=0, le=100)
-    req_general_beds: int = Field(default=0, ge=0, le=500)
-    req_oxygen_units: int = Field(default=0, ge=0, le=200)
-    max_radius_km: float = Field(default=25.0, gt=0.5, le=100.0)
+    req_icu_beds: int | None = Field(default=None, ge=0, le=100)
+    req_general_beds: int | None = Field(default=None, ge=0, le=500)
+    req_oxygen_units: int | None = Field(default=None, ge=0, le=200)
+    max_radius_km: float | None = Field(default=None, gt=0.5, le=100.0)
 
     @model_validator(mode="after")
-    def validate_positive_resource_request(self) -> ResourceRequestCreate:
-        if (self.req_icu_beds + self.req_general_beds + self.req_oxygen_units) <= 0:
+    def validate_request_inputs(self) -> ResourceRequestCreate:
+        # If the caller explicitly provided all three resource counts and all are 0, reject immediately
+        explicit_counts = (self.req_icu_beds, self.req_general_beds, self.req_oxygen_units)
+        if all(val is not None for val in explicit_counts) and sum(
+            val for val in explicit_counts if val is not None
+        ) <= 0:
             raise ValueError(
                 "At least one requested resource count (ICU, general bed, or oxygen) must be > 0."
             )
