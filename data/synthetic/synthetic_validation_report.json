@@ -1,0 +1,26 @@
+{
+  "project": "AarogyaMesh AI",
+  "target_district": "Chhatrapati Sambhajinagar",
+  "data_notice": "SIMULATION ONLY \u2014 Fictional facilities and synthetic resource availability for Chhatrapati Sambhajinagar. Not real hospital records or clinical guidance.",
+  "facility_count": 14,
+  "resource_record_count": 14,
+  "distinct_localities": 14,
+  "duplicate_facility_codes": 0,
+  "duplicate_coordinates": 0,
+  "min_pairwise_distance_km": 0.599,
+  "totals": {
+    "icu_beds_total": 141,
+    "icu_beds_available": 62,
+    "general_beds_total": 620,
+    "general_beds_available": 356,
+    "oxygen_units_total": 383,
+    "oxygen_units_available": 196
+  },
+  "operational_status_breakdown": {
+    "depleted": 1,
+    "operational": 11,
+    "strained": 2
+  },
+  "validation_passed": true,
+  "random_seed": 20261213
+}

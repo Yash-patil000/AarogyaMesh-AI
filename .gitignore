@@ -225,3 +225,15 @@ __marimo__/
 # External hospital datasets
 /data/raw/*
 !/data/raw/.gitkeep
+
+# Frontend / Node.js
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Environment files (preserve templates)
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example

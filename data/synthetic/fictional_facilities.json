@@ -1,0 +1,161 @@
+{
+  "notice": "SIMULATION ONLY \u2014 Fictional facilities and synthetic resource availability for Chhatrapati Sambhajinagar. Not real hospital records or clinical guidance.",
+  "district": "Chhatrapati Sambhajinagar",
+  "random_seed": 20261213,
+  "records": [
+    {
+      "facility_code": "CSN-SIM-001",
+      "name": "Sahyadri Horizon Care Hub (Fictional)",
+      "locality": "CIDCO N-1",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.8758,
+      "longitude": 75.3562,
+      "facility_tier": "Tertiary Hub",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-002",
+      "name": "Deccan Sentinel Medical Center (Fictional)",
+      "locality": "Jalna Road",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.8762,
+      "longitude": 75.3433,
+      "facility_tier": "Tertiary Hub",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-003",
+      "name": "Ellora Ridge Community Hospital (Fictional)",
+      "locality": "Garkheda",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.8602,
+      "longitude": 75.3418,
+      "facility_tier": "Secondary Center",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-004",
+      "name": "Paithan Gate Relief Institute (Fictional)",
+      "locality": "Paithan Road",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.8555,
+      "longitude": 75.3185,
+      "facility_tier": "Secondary Center",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-005",
+      "name": "Waluj Industrial MedMesh Clinic (Fictional)",
+      "locality": "Waluj MIDC",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.818,
+      "longitude": 75.236,
+      "facility_tier": "Trauma & Support Unit",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-006",
+      "name": "Chikalthana Pulse Care Center (Fictional)",
+      "locality": "Chikalthana",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.8675,
+      "longitude": 75.3945,
+      "facility_tier": "Secondary Center",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-007",
+      "name": "Kranti Chowk Civic Health Node (Fictional)",
+      "locality": "Kranti Chowk",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.874,
+      "longitude": 75.3245,
+      "facility_tier": "Primary & ICU Support",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-008",
+      "name": "Cantonment Ridge Care Unit (Fictional)",
+      "locality": "Cantonment",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.8825,
+      "longitude": 75.298,
+      "facility_tier": "Secondary Center",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-009",
+      "name": "Harsul Valley Medical Node (Fictional)",
+      "locality": "Harsul",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.914,
+      "longitude": 75.332,
+      "facility_tier": "Community Clinic",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-010",
+      "name": "Satara Parisar Lifeline Center (Fictional)",
+      "locality": "Satara Parisar",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.839,
+      "longitude": 75.337,
+      "facility_tier": "Secondary Center",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-011",
+      "name": "Osmanpura Apex Care (Fictional)",
+      "locality": "Osmanpura",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.8688,
+      "longitude": 75.323,
+      "facility_tier": "Primary & ICU Support",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-012",
+      "name": "Mukundwadi Oxygen & Bed Hub (Fictional)",
+      "locality": "Mukundwadi",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.8655,
+      "longitude": 75.3775,
+      "facility_tier": "Secondary Center",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-013",
+      "name": "Padampura Care Sanctuary (Fictional)",
+      "locality": "Padampura",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.867,
+      "longitude": 75.3125,
+      "facility_tier": "Community Clinic",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    },
+    {
+      "facility_code": "CSN-SIM-014",
+      "name": "Seven Hills Corridor Clinic (Fictional)",
+      "locality": "CIDCO N-6",
+      "district_normalized": "Chhatrapati Sambhajinagar",
+      "latitude": 19.8712,
+      "longitude": 75.367,
+      "facility_tier": "Tertiary Hub",
+      "verification_status": "fictional_demo",
+      "is_fictional": true
+    }
+  ]
+}
