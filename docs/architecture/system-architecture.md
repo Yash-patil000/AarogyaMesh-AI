@@ -43,9 +43,16 @@ flowchart LR
 erDiagram
     fictional_facilities ||--|| synthetic_resources : "1:1 current synthetic state"
     fictional_facilities ||--o{ resource_requests : "recommended_facility_id"
+    resource_requests ||--o{ reassessment_history : "1:N autonomous transitions"
     resource_requests ||--o{ agent_execution_logs : "1:N execution steps"
     fictional_facilities ||--o{ activity_logs : "0:N facility events"
     resource_requests ||--o{ activity_logs : "0:N request events"
+
+    schema_versions {
+        varchar version PK "NOT NULL"
+        varchar description "NOT NULL"
+        timestamptz applied_at "NOT NULL, DEFAULT now()"
+    }
 
     fictional_facilities {
         uuid id PK "NOT NULL, DEFAULT gen_random_uuid()"
@@ -53,8 +60,8 @@ erDiagram
         varchar name "NOT NULL"
         varchar locality "NOT NULL"
         varchar district_normalized "NOT NULL, CHECK = 'Chhatrapati Sambhajinagar'"
-        double precision latitude "NOT NULL, CHECK BETWEEN 19.5 AND 20.4"
-        double precision longitude "NOT NULL, CHECK BETWEEN 74.8 AND 76.0"
+        double precision latitude "NOT NULL, CHECK BETWEEN 19.75 AND 19.98"
+        double precision longitude "NOT NULL, CHECK BETWEEN 75.15 AND 75.48"
         varchar facility_tier "NOT NULL"
         varchar verification_status "NOT NULL, CHECK = 'fictional_demo'"
         boolean is_fictional "NOT NULL, CHECK = TRUE"
@@ -96,6 +103,18 @@ erDiagram
         integer reassessment_count "NOT NULL, CHECK >= 0, DEFAULT 0"
         timestamptz created_at "NOT NULL, DEFAULT now()"
         timestamptz updated_at "NOT NULL, DEFAULT now()"
+    }
+
+    reassessment_history {
+        uuid id PK "NOT NULL, DEFAULT gen_random_uuid()"
+        uuid request_id FK "NOT NULL, ON DELETE CASCADE"
+        uuid trigger_facility_id FK "NULLABLE, ON DELETE SET NULL"
+        uuid previous_facility_id FK "NULLABLE, ON DELETE SET NULL"
+        uuid new_facility_id FK "NULLABLE, ON DELETE SET NULL"
+        text trigger_reason "NOT NULL"
+        varchar reasoning_mode "NOT NULL, CHECK IN ('gemini','deterministic_fallback')"
+        text explanation "NOT NULL"
+        timestamptz created_at "NOT NULL, DEFAULT now()"
     }
 
     agent_execution_logs {
