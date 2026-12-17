@@ -32,6 +32,10 @@ class Settings(BaseSettings):
         ...,
         description="PostgreSQL SQLAlchemy URL using psycopg driver.",
     )
+    postgres_bin_dir: str = Field(
+        default=r"C:\Program Files\PostgreSQL\16\bin",
+        description="Optional Windows PostgreSQL bin fallback directory containing signed libpq.dll.",
+    )
     db_pool_size: int = Field(default=5, ge=1, le=50)
     db_max_overflow: int = Field(default=10, ge=0, le=50)
     db_pool_timeout: int = Field(default=30, ge=1, le=120)

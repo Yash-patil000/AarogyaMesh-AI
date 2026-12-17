@@ -4,11 +4,46 @@ from __future__ import annotations
 
 from collections.abc import Generator
 from contextlib import contextmanager
+import ctypes.util
+import os
+from pathlib import Path
 
 from sqlalchemy import Engine, MetaData, create_engine, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.core.config import Settings, get_settings
+
+DEFAULT_WINDOWS_POSTGRES_BIN = r"C:\Program Files\PostgreSQL\16\bin"
+_WINDOWS_DLL_DIRS: list[object] = []
+
+
+def configure_windows_libpq(postgres_bin_dir: str | None = None) -> None:
+    """Ensure signed PostgreSQL libpq.dll is discoverable on Windows without touching global PATH.
+
+    No-op on Linux, macOS, and containerized deployments.
+    """
+    if os.name != "nt":
+        return
+
+    # Respect an already-discoverable libpq on the current process PATH
+    if ctypes.util.find_library("libpq") is not None:
+        return
+
+    candidate = Path(
+        postgres_bin_dir
+        or os.getenv("POSTGRES_BIN_DIR")
+        or DEFAULT_WINDOWS_POSTGRES_BIN
+    )
+    if candidate.is_dir() and (candidate / "libpq.dll").is_file():
+        candidate_str = str(candidate)
+        current_path = os.environ.get("PATH", "")
+        if candidate_str.lower() not in current_path.lower():
+            os.environ["PATH"] = f"{candidate_str};{current_path}"
+        if hasattr(os, "add_dll_directory"):
+            _WINDOWS_DLL_DIRS.append(os.add_dll_directory(candidate_str))
+
+
+configure_windows_libpq()
 
 NAMING_CONVENTION = {
     "ix": "ix_%(column_0_label)s",
@@ -28,6 +63,7 @@ class Base(DeclarativeBase):
 def build_engine(settings: Settings | None = None) -> Engine:
     """Create a pooled SQLAlchemy engine using the Psycopg 3 driver."""
     cfg = settings or get_settings()
+    configure_windows_libpq(cfg.postgres_bin_dir)
     return create_engine(
         cfg.database_url,
         echo=cfg.db_echo,

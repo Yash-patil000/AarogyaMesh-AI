@@ -15,6 +15,7 @@ flowchart LR
 
 ### Security & Separation Principles
 
+- **Windows & Linux Driver Portability:** On Windows (`os.name == "nt"`), `configure_windows_libpq()` in `database.py` discovers the signed PostgreSQL 16 `libpq.dll` via `POSTGRES_BIN_DIR` for pure-Python `psycopg==3.3.10`, avoiding unsigned `psycopg_binary` `.pyd` blocks while remaining a no-op on Linux/Docker/Kubernetes.
 - **Zero Hardcoded Credentials:** `DATABASE_URL` is loaded exclusively from environment variables (`backend/.env` locally), validated by `Settings`, and redacted via `Settings.safe_database_target` (`127.0.0.1:5432/aarogyamesh_db`) before logging.
 - **Directory vs. Synthetic Separation:** `fictional_facilities` holds immutable fictional directory records; `synthetic_resources` holds mutable synthetic capacity telemetry linked via a strict `1:1` foreign key.
 - **Idempotent Seeding Without State Clobbering:** `seed_db.py` validates Step 2 JSON files first, inserts missing facilities/resources inside an atomic transaction, and skips existing rows so active simulation counts are never silently overwritten.

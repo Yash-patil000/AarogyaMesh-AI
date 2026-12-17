@@ -13,8 +13,8 @@ PostgreSQL 16 is an open-source, ACID-compliant object-relational database serve
 - Uses SQLAlchemy 2.0 typed declarations (`DeclarativeBase`, `Mapped[...]`, `mapped_column(...)`) and standardized `MetaData(naming_convention=...)` so PostgreSQL indexes and constraints receive deterministic names (`pk_*`, `fk_*`, `uq_*`, `ck_*`, `ix_*`).
 
 ## 4. Psycopg 3 Database Driver
-- **Driver URL:** `postgresql+psycopg://...` using `psycopg[binary]==3.3.10`.
-- Psycopg 3 replaces legacy `psycopg2`, offering native Python 3.12 typing, clean binary wheel support on Windows/Linux, and modern protocol handling with SQLAlchemy 2.0.
+- **Driver URL:** `postgresql+psycopg://...` using pure-Python `psycopg==3.3.10`.
+- On Windows 11 with Smart App Control enabled, `psycopg-binary`'s unsigned `.pyd` can be blocked; therefore `configure_windows_libpq()` in [backend/app/core/database.py](file:///D:/Devops-Project/AarogyaMesh-AI/backend/app/core/database.py) locates the EnterpriseDB-signed `libpq.dll` from `POSTGRES_BIN_DIR` (`C:\Program Files\PostgreSQL\16\bin`) automatically without altering global PATH and acts as a no-op on Linux/Docker.
 
 ## 5. Connection Pooling
 - **Implementation:** `build_engine` in [backend/app/core/database.py](file:///D:/Devops-Project/AarogyaMesh-AI/backend/app/core/database.py).

@@ -13,7 +13,7 @@ AarogyaMesh AI is a simulation-only healthcare resource coordination platform fo
 
 ```mermaid
 flowchart LR
-    UI["React + Vite + Tailwind + Leaflet Frontend"] -->|REST JSON /api/v1| API["FastAPI Backend"]
+    UI["React 19 + Vite + Tailwind v4 + Leaflet Frontend<br/>(6 Pages, Expo Demo Mode, Dark/Light)"] -->|REST JSON /api/v1| API["FastAPI Backend"]
     API --> CFG["Pydantic Settings (.env)"]
     API --> VAL["Deterministic Eligibility Validator"]
     API --> SIM["Resource Simulation Engine"]

@@ -5,6 +5,7 @@
 
 ## Base URL & Interactive Docs
 - **Local Base URL:** `http://127.0.0.1:8000/api/v1`
+- **Frontend SPA (Vite Dev):** `http://127.0.0.1:5173` (configured via `VITE_API_BASE_URL`)
 - **Swagger UI:** `http://127.0.0.1:8000/docs`
 - **ReDoc:** `http://127.0.0.1:8000/redoc`
 

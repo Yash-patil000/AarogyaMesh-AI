@@ -41,7 +41,7 @@ Before writing application logic, AarogyaMesh AI establishes a reproducible loca
 
 | Symptom | Likely Cause | Resolution |
 |---|---|---|
-| `python` opens Microsoft Store or fails with `cannot be accessed by the system` | Windows App Execution Alias intercepts `python.exe` | Install Python 3.12 via `winget`, restart terminal, and disable App Execution Aliases for Python in Windows Settings if needed |
+| `pip.exe` or unsigned `.pyd` blocked by Smart App Control | Windows 11 Code Integrity blocks unsigned wrapper or binary extensions | Use `backend\.venv\Scripts\python.exe -m pip ...`, pin `orjson==3.11.5` (pre-`meteorjson` LangGraph/LangSmith), and use pure-Python `psycopg==3.3.10` with `POSTGRES_BIN_DIR` signed `libpq.dll` |
 | `node` or `npm` not recognized after install | `PATH` not refreshed in current PowerShell session | Close and reopen PowerShell, or refresh `$env:Path` from machine/user environment variables |
 | `psql` connection refused on `localhost:5432` | PostgreSQL service not started or wrong port | Check Windows Services (`postgresql-x64-16`) and start the service |
 | `psycopg` authentication failure | Wrong username/password in `backend/.env` | Verify local database user/password matches `DATABASE_URL` in `backend/.env` |

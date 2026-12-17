@@ -28,3 +28,9 @@
 - Applied schema migration `v1.1.0` supporting `gemini_langgraph` reasoning mode.
 - Verified `26 passed` automated tests (`0` warnings) and live end-to-end Gemini + autonomous reassessment + baseline reset on `127.0.0.1:8000`.
 - **Status:** Completed
+
+## Step 6 — React + Leaflet Frontend Development
+- Implemented 6-page GDG DevFest exhibition frontend (`Home`, `Resource Dashboard`, `AI Resource Assistant`, `Simulation Control Center`, `Activity & Agent Logs`, `About Project`) using React 19, TypeScript, Vite, Tailwind CSS v4, Leaflet/OpenStreetMap, Recharts, and `motion/react`.
+- Integrated all 12 `/api/v1` endpoints with timeouts, `AbortController`, GET-only retries, configurable polling, light/dark mode, reduced-motion support, and guided 9-stage Expo Demonstration Mode.
+- Verified `tsc --noEmit`, Vitest suite (`5 passed`), `npm run build`, backend regression (`26 passed`), and live browser E2E walkthrough.
+- **Status:** Completed
